@@ -100,7 +100,8 @@ public:
         }
 
         //2. Check request_count
-        if (_request_count < _limitPerWindow) {
+        if (_request_count < _limitPerWindow) 
+        {
             ++_request_count;
             return true;
         }
@@ -139,22 +140,23 @@ public:
     {
         const auto now = Clock::now();
 
-        // Remove requests outside the sliding window.
+        // 1. Remove requests outside the sliding window.
         while (!_requestTimes_tp_dq.empty() &&
                now - _requestTimes_tp_dq.front() >= _window_ms)
         {
             _requestTimes_tp_dq.pop_front();
         }
 
+        //2. Check request_count
         // Window still contains the maximum number of requests.
-        if (_requestTimes_tp_dq.size() >= _limitPerWindow) {
-            return false;
+        if (_requestTimes_tp_dq.size() < _limitPerWindow) 
+        {
+            // Record this request.
+            _requestTimes_tp_dq.push_back(now);
+            return true;
         }
 
-        // Record this request.
-        _requestTimes_tp_dq.push_back(now);
-
-        return true;
+        return false;
     }
 };
 
