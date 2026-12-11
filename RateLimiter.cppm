@@ -93,11 +93,13 @@ public:
     {
         const auto now = Clock::now();
 
+        //1. Reset (windows & request_count)
         if (now - _windowstart_tp >= _window_ms) {
             _windowstart_tp = now;
             _request_count = 0;
         }
 
+        //2. Check request_count
         if (_request_count < _limitPerWindow) {
             ++_request_count;
             return true;
