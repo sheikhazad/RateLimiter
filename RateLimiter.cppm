@@ -177,7 +177,7 @@ export class TokenBucketRateLimiter
 private:
     using Clock = std::chrono::steady_clock;
 
-    const std::size_t _capacity;
+    const std::size_t _capacity; // maximum number of tokens that can be held in the bucket
     const double _refillRate; // tokens per second
 
     double _tokens;
