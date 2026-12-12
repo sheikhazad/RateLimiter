@@ -94,7 +94,9 @@ public:
         const auto now = Clock::now();
 
         //1. Reset (windows & request_count)
-        if (now - _windowstart_tp >= _window_ms) {
+        //We dont need std::chrono::duration<> just to compare windows(time_point length) but need when we need to calculate time elapsed(duration)
+        if (now - _windowstart_tp >= _window_ms) 
+        {
             _windowstart_tp = now;
             _request_count = 0;
         }
@@ -140,7 +142,8 @@ public:
     {
         const auto now = Clock::now();
 
-        // 1. Remove requests outside the sliding window.
+        //1. Remove requests outside the sliding window.
+        //We dont need std::chrono::duration<> just to compare windows(time_point length) but need when we need to calculate time elapsed(duration)
         while (!_requestTimes_tp_dq.empty() &&
                now - _requestTimes_tp_dq.front() >= _window_ms)
         {
@@ -194,7 +197,8 @@ public:
     {
         const auto now = Clock::now();
 
-        // Calculate elapsed time since the last refill.
+        //1. Calculate elapsed time since the last refill.
+        //We need std::chrono::duration<> to calculate time elapsed(duration) but we dont need it just to compare windows(time_point length)
         const std::chrono::duration<double> elapsed =
             now - _lastRefill_tp;
 
@@ -259,7 +263,8 @@ public:
     {
         const auto now = Clock::now();
 
-        // Calculate elapsed time since the last leak.
+        //1. Calculate elapsed time since the last leak.
+        //We need std::chrono::duration<> to calculate time elapsed(duration) but we dont need it just to compare windows(time_point length)
         const std::chrono::duration<double> elapsed =
             now - _lastLeak_tp;
 
