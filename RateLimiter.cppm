@@ -169,6 +169,7 @@ public:
 // 3. Token Bucket Rate Limiter
 // Bucket contains tokens limited by a maximum capacity. Each request consumes a token, and tokens are replenished(filled) at a fixed rate.
 // Allows bursts, up to _capacity, but the average rate is limited by _refillRate.
+// Request is allowed as long as there is at least 1.0 token in bucket.
 // ============================================================
 
 export class TokenBucketRateLimiter
